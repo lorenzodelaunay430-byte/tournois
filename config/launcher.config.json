@@ -1,0 +1,41 @@
+{
+  "branding": {
+    "name": "LTA FR",
+    "tagline": "Launcher officiel premium de LTA FR Network.",
+    "serverName": "LTA FR Network",
+    "backgroundTitle": "Connexion Microsoft obligatoire et mises à jour automatiques."
+  },
+  "minecraft": {
+    "gameVersion": "1.19.4",
+    "loader": "vanilla",
+    "loaderVersion": "compatible Paper",
+    "minRamMb": 4096,
+    "maxRamMb": 32768,
+    "javaPath": "",
+    "dataDirName": "lta-fr-launcher"
+  },
+  "network": {
+    "newsUrl": "https://ton-domaine.fr/api/news.json",
+    "manifestUrl": "https://ton-domaine.fr/client/manifest.json",
+    "serverStatusHost": "ltafr.ddns.net:25592"
+  },
+  "features": {
+    "enableBackendLogin": false,
+    "enableNewsRemote": false,
+    "enableManifestRemote": true,
+    "premiumOnly": true,
+    "enableLauncherAutoUpdate": true
+  },
+  "fallbackNews": [
+    {
+      "title": "Launcher premium officiel",
+      "content": "Connexion Microsoft obligatoire pour rejoindre LTA FR.",
+      "date": "2026-03-27",
+      "category": "Premium"
+    }
+  ],
+  "fallbackManifest": {
+    "version": "1.0.0",
+    "files": []
+  }
+}

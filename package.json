@@ -1,0 +1,60 @@
+{
+  "name": "lta-fr-launcher",
+  "version": "1.0.1",
+  "description": "Launcher Minecraft premium LTA FR en Electron",
+  "main": "src/main.js",
+  "author": "LTA FR",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "fr.ltafr.launcher",
+    "productName": "LTA FR",
+    "files": [
+      "src/**/*",
+      "config/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://ton-domaine.fr/launcher-updates"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    }
+  },
+  "dependencies": {
+    "electron-store": "^10.1.0",
+    "electron-updater": "^6.8.3",
+    "minecraft-launcher-core": "^3.18.1",
+    "msmc": "^5.0.5",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1"
+  }
+}

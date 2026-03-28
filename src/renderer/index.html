@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTA FR</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="boot-overlay" id="bootOverlay">
+      <div class="boot-core">
+        <img src="../../assets/logo.png" alt="LTA FR" class="boot-logo" />
+        <h1>LTA FR</h1>
+        <p>Chargement du launcher…</p>
+      </div>
+    </div>
+
+    <div class="bg-glow glow-a"></div>
+    <div class="bg-glow glow-b"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-shell">
+      <header class="topbar card">
+        <div class="brand-row">
+          <img class="brand-logo" src="../../assets/logo.png" alt="LTA FR" />
+          <div>
+            <div class="top-label">Launcher Minecraft</div>
+            <h1 id="brandName">LTA FR</h1>
+            <p id="tagline">Launcher final premium pour LTA FR Network.</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-btn" id="newsBtn" title="Actualités">Actualités</button>
+          <button class="icon-btn" id="consoleBtn" title="Console">Console</button>
+          <button class="icon-btn" id="settingsBtn" title="Paramètres">Paramètres</button>
+        </div>
+      </header>
+
+      <main class="hero-layout">
+        <section class="hero-stage card">
+          <div class="hero-media">
+            <img class="hero-bg-img active" src="../../assets/lobby-2.png" alt="Lobby LTA FR" data-hero-image />
+            <img class="hero-bg-img" src="../../assets/lobby-1.png" alt="Lobby aérien LTA FR" data-hero-image />
+            <img class="hero-bg-img" src="../../assets/arena-1.png" alt="Arène PvP LTA FR" data-hero-image />
+            <img class="hero-bg-img" src="../../assets/arena-2.png" alt="Arène PvP principale LTA FR" data-hero-image />
+            <div class="hero-bg-overlay"></div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-topline">
+              <div class="server-badge" id="serverStatusBadge">Hors ligne</div>
+
+              <div class="hero-pills">
+                <span class="hero-pill">Premium only</span>
+                <span class="hero-pill">Microsoft login</span>
+                <span class="hero-pill">Paper 1.19.4</span>
+              </div>
+            </div>
+
+            <img class="hero-logo" src="../../assets/logo.png" alt="Logo LTA FR" />
+
+            <div class="hero-copy">
+              <span class="section-label">Serveur principal</span>
+              <h2 id="heroTitle">LTA FR Network</h2>
+              <p id="heroSubtitle">
+                Connexion Microsoft premium obligatoire, mises à jour du launcher
+                et synchronisation du client avant lancement.
+              </p>
+            </div>
+
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <span>Version jeu</span>
+                <strong id="gameVersionText">1.19.4</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Type</span>
+                <strong id="loaderText">vanilla compatible Paper</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Client</span>
+                <strong id="clientVersionText">1.0.0</strong>
+              </div>
+            </div>
+
+            <div class="hero-footer-row">
+              <div class="hero-caption" id="heroCaption">Lobby principal — vue cinématique</div>
+
+              <div class="hero-dots">
+                <button class="hero-dot active" data-hero-index="0" aria-label="Image 1"></button>
+                <button class="hero-dot" data-hero-index="1" aria-label="Image 2"></button>
+                <button class="hero-dot" data-hero-index="2" aria-label="Image 3"></button>
+                <button class="hero-dot" data-hero-index="3" aria-label="Image 4"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="play-panel card">
+          <div class="session-box">
+            <span class="section-label">Session premium</span>
+            <strong id="currentUserText">Aucun compte premium connecté</strong>
+
+            <div class="session-premium-note">
+              Seuls les joueurs premium Microsoft peuvent lancer le jeu depuis ce launcher.
+            </div>
+
+            <div class="login-row premium-actions">
+              <button id="premiumLoginBtn" class="accent-btn wide-action">Connexion Microsoft</button>
+              <button id="logoutBtn" class="ghost-btn">Déconnexion</button>
+            </div>
+          </div>
+
+          <button id="playBtn" class="play-btn">JOUER</button>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <strong id="progressStage">En attente</strong>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="muted">Le launcher prépare, met à jour puis lance Minecraft.</p>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-box">
+              <span>Launcher</span>
+              <strong id="launcherVersionText">1.0.0</strong>
+            </div>
+            <div class="meta-box">
+              <span>RAM</span>
+              <strong id="ramDisplayText">4 Go</strong>
+            </div>
+            <div class="meta-box">
+              <span>Plateforme</span>
+              <strong id="platformText">win32</strong>
+            </div>
+            <div class="meta-box">
+              <span>Dernière session</span>
+              <strong id="lastPlayText">Jamais</strong>
+            </div>
+          </div>
+
+          <div class="quick-links">
+            <button class="ghost-btn" id="copyHostBtn">Copier l’adresse</button>
+            <button class="ghost-btn" id="checkUpdatesBtn">Vérifier les updates</button>
+          </div>
+        </aside>
+      </main>
+
+      <section class="feature-grid">
+        <article class="feature-card card">
+          <div class="feature-media">
+            <img src="../../assets/lobby-1.png" alt="Lobby LTA FR vue aérienne" />
+          </div>
+          <div class="feature-copy">
+            <span class="section-label">Lobby</span>
+            <h3>Le hub principal du serveur</h3>
+            <p>
+              Le lobby médiéval et sa place centrale sont mis en avant dans le launcher
+              pour donner une vraie identité à LTA FR dès le démarrage.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card card">
+          <div class="feature-media">
+            <img src="../../assets/arena-2.png" alt="Arène PvP LTA FR" />
+          </div>
+          <div class="feature-copy">
+            <span class="section-label">PvP</span>
+            <h3>L’arène de combat</h3>
+            <p>
+              L’arène PvP sert maintenant de second visuel fort du launcher
+              pour montrer directement la zone combat et l’ambiance du serveur.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card card compact-info">
+          <div class="panel-head slim">
+            <div>
+              <span class="section-label">Informations</span>
+              <h3>État du launcher</h3>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <span>Serveur</span>
+              <strong id="serverHostText">ltafr.ddns.net:25592</strong>
+            </div>
+
+            <div class="info-box">
+              <span>Joueurs</span>
+              <strong id="statusPlayers">0 / 0</strong>
+            </div>
+
+            <div class="info-box">
+              <span>Manifest</span>
+              <strong id="manifestModeText">Manifest local</strong>
+            </div>
+
+            <div class="info-box">
+              <span>Java</span>
+              <strong id="javaPathText">Aucun chemin défini</strong>
+            </div>
+
+            <div class="info-box wide">
+              <span>Répertoire data</span>
+              <strong class="mono" id="dataDirText">...</strong>
+            </div>
+
+            <div class="info-box wide">
+              <span>Répertoire instance</span>
+              <strong class="mono" id="instanceDirText">...</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="news-panel card">
+          <div class="panel-head">
+            <div>
+              <span class="section-label">Actualités</span>
+              <h3>News du serveur</h3>
+            </div>
+            <button class="link-btn" id="openNewsModalBtn">Voir tout</button>
+          </div>
+
+          <div class="news-list" id="newsListCompact"></div>
+        </section>
+
+        <section class="status-panel card">
+          <div class="panel-head">
+            <div>
+              <span class="section-label">Mises à jour</span>
+              <h3>État du launcher</h3>
+            </div>
+          </div>
+
+          <div class="spotlight-stack">
+            <article class="spotlight-card no-thumb">
+              <div>
+                <span class="spotlight-tag">Launcher</span>
+                <h4 id="updaterStatusText">Aucune vérification encore effectuée</h4>
+                <p>Le launcher peut vérifier et télécharger automatiquement ses nouvelles versions.</p>
+              </div>
+            </article>
+
+            <article class="spotlight-card no-thumb">
+              <div>
+                <span class="spotlight-tag">Téléchargement</span>
+                <h4 id="updaterPercentText">0%</h4>
+                <p>Progression du téléchargement d’une éventuelle mise à jour du launcher.</p>
+              </div>
+            </article>
+
+            <article class="spotlight-card no-thumb">
+              <div>
+                <span class="spotlight-tag">Adresse</span>
+                <h4 id="ddnsAddress">ltafr.ddns.net:25592</h4>
+                <p>Pense à vérifier le port ouvert et l’accès externe pour la publication publique.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <section class="modal card" id="settingsModal">
+      <div class="panel-head modal-head">
+        <div>
+          <span class="section-label">Paramètres</span>
+          <h3>Réglages du launcher</h3>
+        </div>
+        <button class="close-btn" data-close-modal="settingsModal">✕</button>
+      </div>
+
+      <div class="settings-stack">
+        <div>
+          <label class="field-label" for="ramRange">RAM allouée</label>
+          <div class="range-row">
+            <input type="range" id="ramRange" min="4096" max="32768" step="512" />
+            <span class="value-pill" id="ramValue">4 Go</span>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="closeOnLaunch" />
+          Fermer le launcher au lancement
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="autoUpdate" />
+          Vérifier les mises à jour du client
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="discordRpc" />
+          Préparer Discord RPC
+        </label>
+
+        <div class="java-box">
+          <div>
+            <span class="field-label">Java</span>
+            <strong class="mono" id="javaPathTextSettings">Aucun chemin défini</strong>
+          </div>
+          <button id="pickJavaBtn" class="ghost-btn">Choisir Java</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="saveSettingsBtn" class="accent-btn wide">Enregistrer</button>
+      </div>
+    </section>
+
+    <section class="modal card" id="newsModal">
+      <div class="panel-head modal-head">
+        <div>
+          <span class="section-label">Actualités</span>
+          <h3>Toutes les news</h3>
+        </div>
+        <button class="close-btn" data-close-modal="newsModal">✕</button>
+      </div>
+
+      <div class="news-list full" id="newsListFull"></div>
+    </section>
+
+    <section class="modal card" id="consoleModal">
+      <div class="panel-head modal-head">
+        <div>
+          <span class="section-label">Console</span>
+          <h3>Logs du launcher</h3>
+        </div>
+        <button class="close-btn" data-close-modal="consoleModal">✕</button>
+      </div>
+
+      <pre class="log-output" id="logOutput"></pre>
+    </section>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
